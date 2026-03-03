@@ -168,10 +168,9 @@ export const getQueueMessages = {
     vhost: z.string(),
     name: z.string(),
     count: z.number().default(1),
-    ackmode: z.enum(["get", "reject_requeue_true"]).default("get"),
+    ackmode: z.enum(["ack_requeue_true", "ack_requeue_false", "reject_requeue_true", "reject_requeue_false"]).default("ack_requeue_true"),
     encoding: z.enum(["auto", "base64"]).default("auto"),
     truncate: z.string().optional(),
-    requeue: z.boolean().optional().default(false),
   }),
   inputSchema: {
     type: "object",
@@ -179,16 +178,15 @@ export const getQueueMessages = {
       vhost: { type: "string" },
       name: { type: "string" },
       count: { type: "number", default: 1 },
-      ackmode: { type: "string", enum: ["get", "reject_requeue_true"], default: "get" },
+      ackmode: { type: "string", enum: ["ack_requeue_true", "ack_requeue_false", "reject_requeue_true", "reject_requeue_false"], default: "ack_requeue_true" },
       encoding: { type: "string", enum: ["auto", "base64"], default: "auto" },
-      truncate: { type: "string" },
-      requeue: { type: "boolean", default: false }
+      truncate: { type: "string" }
     },
     required: ["vhost", "name"]
   },
   annotations: {
     title: "Get Queue Messages",
-    readOnlyHint: true,
+    readOnlyHint: false,
     openWorldHint: true
   },
   handler: async (args: any): Promise<MCPToolResult> => {
